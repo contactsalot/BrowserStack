@@ -1,0 +1,31 @@
+// VS Code debug configurations for Go + Delve
+// - "Attach to Delve (headless)" connects to a headless dlv server listening on port 2345
+// - "Launch with Delve" starts a local debug session (dlv debug)
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Attach to Delve (headless)",
+      "type": "go",
+      "request": "attach",
+      "mode": "remote",
+      "remotePath": "",
+      "port": 2345,
+      "host": "127.0.0.1",
+      "showLog": true,
+      "cwd": "${workspaceFolder}",
+      "apiVersion": 2
+    },
+    {
+      "name": "Launch with Delve",
+      "type": "go",
+      "request": "launch",
+      "mode": "debug",
+      "program": "${workspaceFolder}",
+      "cwd": "${workspaceFolder}",
+      "env": {},
+      "args": [],
+      "showLog": true
+    }
+  ]
+}
