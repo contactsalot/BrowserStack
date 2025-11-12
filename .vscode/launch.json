@@ -4,6 +4,7 @@
 {
   "version": "0.2.0",
   "configurations": [
+    
     {
       "name": "Attach to Delve (headless)",
       "type": "go",
@@ -25,7 +26,11 @@
       "cwd": "${workspaceFolder}",
       "env": {},
       "args": [],
-      "showLog": true
+      "showLog": true,
+      "trace": "verbose",
+      "logOutput": "rpc",
+      "substitutePath": [],
+      "stopOnEntry": false
     }
   ]
 }

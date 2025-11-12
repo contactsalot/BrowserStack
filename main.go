@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"bytes"
 	"fmt"
+	"log"
 	"net/http"
 	"os"
 	"sync"
@@ -48,6 +49,7 @@ func (lw *LogWatcher) SendLastLines(conn *websocket.Conn, n int) {
 	lines, err := tailNLines(lw.filePath, n)
 	if err != nil {
 		conn.WriteMessage(websocket.TextMessage, []byte("Error reading log file"))
+		log.Printf("")
 		return
 	}
 	for _, line := range lines {
@@ -98,7 +100,7 @@ func tailNLines(path string, n int) ([]string, error) {
 	fi, _ := file.Stat()
 	var offset int64 = fi.Size()
 	var buf []byte
-	blockSize := int64(1024)
+	blockSize := int64(100)
 	// Loop: read blocks from file end until enough lines found
 	for linesCount := 0; linesCount < n && offset > 0; {
 		if offset < blockSize {

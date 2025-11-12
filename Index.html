@@ -4,8 +4,8 @@
 <body>
 <div id="log" style="font-family: monospace; white-space: pre-line; background: #eee; padding: 10px; height: 350px; overflow-y: scroll;"></div>
 <script>
-    let logArea = document.getElementById('log');
-    let ws = new WebSocket("ws://localhost:8080/log");
+    var logArea = document.getElementById('log');
+    var ws = new WebSocket("ws://localhost:8080/log");
     ws.onmessage = (msg) => {
         logArea.textContent += msg.data + "\n";
         logArea.scrollTop = logArea.scrollHeight;
